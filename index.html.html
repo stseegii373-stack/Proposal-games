@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposal Adventure Game</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg,#ffe6eb,#fff0f5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    height:100vh;
+    margin:0;
+    text-align:center;
+    overflow:hidden;
+  }
+  h1 { color:#ff3e6c; margin-bottom:30px; }
+  .btn-container { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+  button { 
+    background:#ff3e6c; color:white; border:none; padding:15px 30px; border-radius:10px;
+    font-size:18px; cursor:pointer; transition:0.2s;
+  }
+  button:hover { background:#ff5e85; transform:scale(1.05); }
+  img { margin-top:20px; max-width:300px; border-radius:20px; }
+</style>
+</head>
+<body>
+
+<h1 id="question">Question will appear here</h1>
+<div class="btn-container" id="options"></div>
+<img id="gif" src="" style="display:none"/>
+
+<script>
+let current = 0;
+let answers = {};
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const gif = document.getElementById("gif");
+
+function showStep(){
+  optionsEl.innerHTML = "";
+  
+  if(current===0){
+    questionEl.textContent = "Are you mad at me?";
+    const opts = ["Yes 💖","No 😄"];
+    opts.forEach(opt=>{
+      const btn = document.createElement("button");
+      btn.textContent = opt;
+      btn.addEventListener("click",()=>step1Select(opt));
+      optionsEl.appendChild(btn);
+    });
+  } 
+}
+
+function step1Select(opt){
+  answers.mad = opt;
+  current++;
+  showOroiUulzah();
+}
+
+function showOroiUulzah(){
+  optionsEl.innerHTML = "";
+  questionEl.textContent = "Oroi uulzah uu?";
+  const opts = ["Yes 💖","No 😢"];
+  opts.forEach(opt=>{
+    const btn = document.createElement("button");
+    btn.textContent = opt;
+    btn.addEventListener("click",()=>step2Select(opt));
+    optionsEl.appendChild(btn);
+  });
+}
+
+function step2Select(opt){
+  answers.oroilzah = opt;
+  if(opt==="No 😢"){
+    // Branch: Yaagaad
+    optionsEl.innerHTML = "";
+    questionEl.textContent = "Yaagaad 😢";
+    const opts = ["Yadiin","Helku"];
+    opts.forEach(opt2=>{
+      const btn = document.createElement("button");
+      btn.textContent = opt2;
+      btn.addEventListener("click",()=>{answers.why = opt2; showFinal();});
+      optionsEl.appendChild(btn);
+    });
+  } else {
+    showFinal();
+  }
+}
+
+function showFinal(){
+  optionsEl.style.display="none";
+  questionEl.textContent = "So DM me 💌";
+  gif.style.display="block";
+  gif.src="https://media.giphy.com/media/11sBLVxNs7v6WA/giphy.gif"; // cute cat love GIF
+  console.log("Answers:", answers); // view locally in console
+}
+
+showStep();
+</script>
+
+</body>
+</html>
